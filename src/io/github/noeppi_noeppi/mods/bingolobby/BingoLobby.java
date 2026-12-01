@@ -33,7 +33,7 @@ public final class BingoLobby {
    public BingoLobby(ModContainer var1) {
       instance = this;
       IEventBus var2 = var1.getEventBus();
-      var1.registerConfig(Type.COMMON, LobbyConfig.SPEC);
+      var1.registerConfig(Type.LOCAL, LobbyConfig.SPEC);
       var2.addListener(this::registerPayloads);
       NeoForge.EVENT_BUS.addListener(LobbyCommands::register);
       NeoForge.EVENT_BUS.register(new DestinationControlEvents());

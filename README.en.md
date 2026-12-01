@@ -1,4 +1,4 @@
-# BingoLobby — Unofficial NeoForge 26.2 Port of BingoLobby
+# BingoLobby — Unofficial NeoForge 26.3 Port of BingoLobby
 
 > **Upstream projects**
 > - BingoLobby — <https://github.com/noeppi-noeppi/BingoLobby>
@@ -17,18 +17,18 @@ A lobby dimension add-on for [ReBongo](https://github.com/Big-Jls/rebongo): play
 
 | Dependency | Version |
 |---|---|
-| Minecraft | 26.2 |
-| NeoForge | 26.2.0.93 or newer |
+| Minecraft | 26.3 |
+| NeoForge | 26.3.0.118 or newer |
 | Java | 25 |
-| ReBongo (`modId = bongo`) | 26.2-1.0.0-port.1 or newer |
-| LibX | 26.2-8.0.0 (official release) |
+| ReBongo (`modId = bongo`) | 26.3-1.0.0-port.1 or newer |
+| LibX | 26.3-9.0.0 (official release) |
 
 Use the official LibX release (CurseForge file ID 9409485). This repository does not bundle or redistribute LibX.
 
 ## Installation
 
-1. Install NeoForge 26.2.0.93+, the official LibX 26.2-8.0.0 and ReBongo.
-2. Put `BingoLobby-26.2-1.0.0-port.2.jar` into the `mods` folder of **both** client and server.
+1. Install NeoForge 26.3.0.118+, the official LibX 26.3-9.0.0 and ReBongo.
+2. Put `BingoLobby-26.3-1.0.0-port.1.jar` into the `mods` folder of **both** client and server.
 3. After joining a server you respawn in the lobby dimension. On first start `bingolobby-preset.zip` is copied into `config/`.
 
 ## Commands
@@ -43,7 +43,7 @@ Use the official LibX release (CurseForge file ID 9409485). This repository does
 
 ## Configuration
 
-`config/bingolobby-common.toml`:
+`config/bingolobby-local.toml` (named `bingolobby-common.toml` up to 26.2; when upgrading, rename or copy the old file to `bingolobby-local.toml` to keep custom values):
 
 - `auto_create`: automatically create a game when none is active
 - `auto_start_seconds`: countdown before the automatic start
@@ -56,14 +56,14 @@ Once a winner is decided the lobby no longer runs `bingo stop`. The match stays 
 
 ## Building
 
-Requires JDK 25, a NeoForge 26.2.0.93 installation, the official LibX jar and a built ReBongo jar:
+Requires JDK 25, a NeoForge 26.3.0.118 installation, the official LibX jar and a built ReBongo jar:
 
 ```powershell
-.\build.ps1 -Version 26.2-1.0.0-port.2 `
+.\build.ps1 -Version 26.3-1.0.0-port.1 `
   -MinecraftDir "D:\minecraft\.minecraft" `
-  -NeoForgeVersion "26.2-NeoForge_26.2.0.93" `
-  -LibXJar "D:\minecraft\.minecraft\versions\26.2 bingo\mods\LibX-26.2-8.0.0.jar" `
-  -BongoJar ".\..\rebongo\dist\ReBongo-26.2-1.0.0-port.13.jar"
+  -NeoForgeVersion "26.3" `
+  -LibXJar "D:\trae\jars\LibX-26.3-9.0.0.jar" `
+  -BongoJar ".\..\rebongo\dist\ReBongo-26.3-1.0.0-port.1.jar"
 ```
 
 The script compiles `src/` and packages `res/` plus `LICENSE` / `NOTICE` into `dist/BingoLobby-<version>.jar`.

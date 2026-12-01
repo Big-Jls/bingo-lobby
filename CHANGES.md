@@ -1,5 +1,25 @@
 # Changelog
 
+## 26.3-1.0.0-port.1 — 2026-12-01
+
+### Port
+
+- Upgraded from Minecraft 26.2 / NeoForge 26.2.0.93 to **Minecraft 26.3 /
+  NeoForge 26.3.0.118**, with LibX `26.3-9.0.0` and ReBongo
+  `26.3-1.0.0-port.1`.
+- FancyModLoader 12.0.17 (shipped with NeoForge 26.3) removed
+  `ModConfig.Type.COMMON`; the config is now registered as `Type.LOCAL`.
+  The generated file is `config/bingolobby-local.toml`. When upgrading,
+  rename or copy `config/bingolobby-common.toml` to keep custom values.
+- The build script now compiles against the 26.3 patched client jar and the
+  bundled FancyModLoader 12.0.17 instead of stale loader 11.x jars, and
+  filters out other Minecraft 26.x libraries.
+
+### Verified
+
+- Dedicated 26.3 server smoke test: mod loads, the `bingolobby:lobby`
+  dimension and bundled preset world load, no errors during startup.
+
 ## 26.2-1.0.0-port.3 — 2026-11-23
 
 ### Fixed
