@@ -1,6 +1,10 @@
-# BingoLobby — Bongo 的非官方 NeoForge 26.2 大厅移植
+# BingoLobby — Bongo 的非官方 NeoForge 26.1.2 大厅移植
 
 > English: [README.en.md](README.en.md)
+
+> **分支说明（26.1.2）**：当前分支面向 **Minecraft 26.1.2 + NeoForge 26.1.2.120 + ReBongo 26.1.2-1.0.0-port.2 + LibX 26.1.2-7.0.6**，版本号 `26.1.2-x.y.z`（当前 `26.1.2-1.0.0-port.1`）。26.2 主线请切换 `main` 分支。
+>
+> **维护策略**：26.1.2 分支仅在出现严重 BUG 时修复；新功能与一般修复优先进入 26.2 `main`。
 
 > **原项目（上游）**
 > - BingoLobby — <https://github.com/noeppi-noeppi/BingoLobby>
@@ -19,16 +23,16 @@
 
 | 依赖 | 版本 |
 |---|---|
-| Minecraft | 26.2 |
-| NeoForge | 26.2.0.93 或更高 |
+| Minecraft | 26.1.2 |
+| NeoForge | 26.1.2.120 或更高 |
 | Java | 25 |
-| ReBongo（`modId = bongo`） | 26.2-1.0.0-port.1 或更高 |
-| LibX | 26.2-8.0.0（官方版） |
+| ReBongo（`modId = bongo`） | 26.1.2-1.0.0-port.2 或更高 |
+| LibX | 26.1.2-7.0.6（官方版） |
 
 ## 安装
 
-1. 安装 NeoForge 26.2.0.93+、官方 LibX 26.2-8.0.0、ReBongo。
-2. 把 `BingoLobby-26.2-1.0.0-port.2.jar` 放入客户端与服务端的 `mods`。
+1. 安装 NeoForge 26.1.2.120+、官方 LibX 26.1.2-7.0.6、ReBongo。
+2. 把 `BingoLobby-26.1.2-1.0.0-port.1.jar` 放入客户端与服务端的 `mods`。
 3. 进入服务器后会在大厅维度重生；首次启动会把 `bingolobby-preset.zip` 复制到 `config/`。
 
 ## 命令
@@ -56,14 +60,14 @@
 
 ## 构建
 
-需要 JDK 25、NeoForge 26.2.0.93 安装、官方 LibX 与已构建的 ReBongo jar：
+需要 JDK 25、NeoForge 26.1.2.120 安装、官方 LibX 与已构建的 ReBongo jar：
 
 ```powershell
-.\build.ps1 -Version 26.2-1.0.0-port.2 `
+.\build.ps1 -Version 26.1.2-1.0.0-port.1 `
   -MinecraftDir "D:\minecraft\.minecraft" `
-  -NeoForgeVersion "26.2-NeoForge_26.2.0.93" `
-  -LibXJar "D:\minecraft\.minecraft\versions\26.2 bingo\mods\LibX-26.2-8.0.0.jar" `
-  -BongoJar ".\..\rebongo\dist\ReBongo-26.2-1.0.0-port.13.jar"
+  -NeoForgeVersion "26.1.2" `
+  -LibXJar "D:\minecraft\.minecraft\versions\neoforge-26.1.2.120\mods\LibX-26.1.2-7.0.6.jar" `
+  -BongoJar ".\..\rebongo\dist\ReBongo-26.1.2-1.0.0-port.2.jar"
 ```
 
 ## 许可与致谢

@@ -1,5 +1,21 @@
 # Changelog
 
+## 26.1.2-1.0.0-port.1 — 2026-12-01
+
+First public source release of the unofficial NeoForge 26.1.2 port.
+
+### Port
+
+- Back-ported the 26.2 port to Minecraft 26.1.2 / NeoForge 26.1.2.120 against
+  ReBongo 26.1.2-1.0.0-port.2 and LibX 26.1.2-7.0.6. The 26.2 source compiled
+  unchanged against the 26.1.2 API.
+- The build script now uses the 26.1.2 patched client jar and excludes 26.2 /
+  foreign patched jars from the compile classpath, so 26.2-only API usage fails
+  at compile time instead of crashing at runtime.
+- Dependencies, metadata and README targets updated to 26.1.2.
+- Smoke-tested on the 26.1.2 test server: the lobby dimension loads and the
+  server reaches `Done (...)`.
+
 ## 26.2-1.0.0-port.3 — 2026-11-23
 
 ### Fixed

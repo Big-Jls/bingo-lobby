@@ -1,7 +1,8 @@
 param(
-    [string]$Version = "26.2-1.0.0-port.3",
+    [string]$Version = "26.1.2-1.0.0-port.1",
     [string]$MinecraftDir = "D:\minecraft\.minecraft",
-    [string]$NeoForgeVersion = "26.2-NeoForge_26.2.0.93",
+    [string]$NeoForgeVersion = "26.1.2",
+    [string]$NeoForgeFullVersion = "26.1.2.120",
     [string]$LibXJar = "",
     [string]$BongoJar = "",
     [string]$Jdk = ""
@@ -18,19 +19,25 @@ if (-not $Jdk) {
 $javac = Join-Path $Jdk "bin\javac.exe"
 $jarTool = Join-Path $Jdk "bin\jar.exe"
 
-if (-not $LibXJar) { throw "Pass -LibXJar <path to LibX-26.2-8.0.0.jar>." }
-if (-not $BongoJar) { throw "Pass -BongoJar <path to ReBongo-26.2-1.0.0-port.13.jar>." }
+if (-not $LibXJar) { throw "Pass -LibXJar <path to LibX-26.1.2-7.0.6.jar>." }
+if (-not $BongoJar) { throw "Pass -BongoJar <path to ReBongo-26.1.2-1.0.0-port.2.jar>." }
 foreach ($p in @($LibXJar, $BongoJar)) { if (-not (Test-Path $p)) { throw "Missing: $p" } }
 
 $gameJar = Join-Path $MinecraftDir "versions\$NeoForgeVersion\$NeoForgeVersion.jar"
 if (-not (Test-Path $gameJar)) { throw "Minecraft/NeoForge version jar not found: $gameJar" }
 
 $cp = New-Object System.Collections.Generic.List[string]
+$patched = Join-Path $MinecraftDir "libraries\net\neoforged\minecraft-client-patched\$NeoForgeFullVersion\minecraft-client-patched-$NeoForgeFullVersion.jar"
+if (Test-Path $patched) { $cp.Add($patched) }
 $cp.Add($gameJar)
-$universal = Join-Path $MinecraftDir "libraries\net\neoforged\neoforge\26.2.0.93\neoforge-26.2.0.93-universal.jar"
+$universal = Join-Path $MinecraftDir "libraries\net\neoforged\neoforge\$NeoForgeFullVersion\neoforge-$NeoForgeFullVersion-universal.jar"
 if (Test-Path $universal) { $cp.Add($universal) }
 Get-ChildItem (Join-Path $MinecraftDir "libraries") -Recurse -Filter *.jar -ErrorAction SilentlyContinue |
-    ForEach-Object { if ($_.FullName -ne $gameJar) { $cp.Add($_.FullName) } }
+    ForEach-Object {
+        if (($_.FullName -ne $gameJar) -and ($_.FullName -ne $patched) -and ($_.FullName -notmatch '\\26\.2([\.\\-])') -and ($_.FullName -notmatch '\\minecraft-server-patched\\') -and ($_.FullName -notmatch '\\minecraft-client-patched\\')) {
+            $cp.Add($_.FullName)
+        }
+    }
 $cp.Add((Resolve-Path $LibXJar).Path)
 $cp.Add((Resolve-Path $BongoJar).Path)
 
