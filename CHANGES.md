@@ -1,5 +1,16 @@
 # Changelog
 
+## 26.3-1.0.0-port.2 — 2026-12-09
+
+### Fixed
+
+- Players who already joined a team are no longer treated as "no active game"
+  when a match is running while they are still standing on a lobby carpet.
+  Previously this path sent the "cannot join team" message, teleported them to
+  the lobby spawn and cleared their inventory during the resource-world start
+  countdown, which also removed their team and team colour. Team membership,
+  colour and inventory now survive the countdown.
+
 ## 26.3-1.0.0-port.1 — 2026-12-01
 
 ### Port

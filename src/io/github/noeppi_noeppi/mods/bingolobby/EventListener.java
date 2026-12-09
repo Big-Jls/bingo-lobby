@@ -63,7 +63,9 @@ public class EventListener {
                         }
                      }
                   }
-               } else if (var4 != null) {
+               } else if (var4 != null && !(var9.running() && var9.getTeam(var2) != null)) {
+                  // 对局进行中且玩家已在队伍里时，地毯不再是加入/退出入口。
+                  // bingo_world 的进场倒计时期间玩家仍站在大厅地毯上，不能按“未开始”逻辑踢回出生点并清空背包。
                   var2.sendSystemMessage(Component.translatable("bingolobby.nojoin.noactive").withStyle(ChatFormatting.AQUA));
                   ModDimensions.teleportToLobby(var2, false);
                }

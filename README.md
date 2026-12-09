@@ -28,7 +28,7 @@
 ## 安装
 
 1. 安装 NeoForge 26.3.0.118+、官方 LibX 26.3-9.0.0、ReBongo。
-2. 把 `BingoLobby-26.3-1.0.0-port.1.jar` 放入客户端与服务端的 `mods`。
+2. 把 `BingoLobby-26.3-1.0.0-port.2.jar` 放入客户端与服务端的 `mods`。
 3. 进入服务器后会在大厅维度重生；首次启动会把 `bingolobby-preset.zip` 复制到 `config/`。
 
 ## 命令
@@ -59,11 +59,11 @@
 需要 JDK 25、NeoForge 26.3.0.118 安装、官方 LibX 与已构建的 ReBongo jar：
 
 ```powershell
-.\build.ps1 -Version 26.3-1.0.0-port.1 `
+.\build.ps1 -Version 26.3-1.0.0-port.2 `
   -MinecraftDir "D:\minecraft\.minecraft" `
   -NeoForgeVersion "26.3" `
   -LibXJar "D:\trae\jars\LibX-26.3-9.0.0.jar" `
-  -BongoJar ".\..\rebongo\dist\ReBongo-26.3-1.0.0-port.1.jar"
+  -BongoJar ".\..\rebongo\dist\ReBongo-26.3-1.0.0-port.5.jar"
 ```
 
 ## 许可与致谢

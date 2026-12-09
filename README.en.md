@@ -28,7 +28,7 @@ Use the official LibX release (CurseForge file ID 9409485). This repository does
 ## Installation
 
 1. Install NeoForge 26.3.0.118+, the official LibX 26.3-9.0.0 and ReBongo.
-2. Put `BingoLobby-26.3-1.0.0-port.1.jar` into the `mods` folder of **both** client and server.
+2. Put `BingoLobby-26.3-1.0.0-port.2.jar` into the `mods` folder of **both** client and server.
 3. After joining a server you respawn in the lobby dimension. On first start `bingolobby-preset.zip` is copied into `config/`.
 
 ## Commands
@@ -59,11 +59,11 @@ Once a winner is decided the lobby no longer runs `bingo stop`. The match stays 
 Requires JDK 25, a NeoForge 26.3.0.118 installation, the official LibX jar and a built ReBongo jar:
 
 ```powershell
-.\build.ps1 -Version 26.3-1.0.0-port.1 `
+.\build.ps1 -Version 26.3-1.0.0-port.2 `
   -MinecraftDir "D:\minecraft\.minecraft" `
   -NeoForgeVersion "26.3" `
   -LibXJar "D:\trae\jars\LibX-26.3-9.0.0.jar" `
-  -BongoJar ".\..\rebongo\dist\ReBongo-26.3-1.0.0-port.1.jar"
+  -BongoJar ".\..\rebongo\dist\ReBongo-26.3-1.0.0-port.5.jar"
 ```
 
 The script compiles `src/` and packages `res/` plus `LICENSE` / `NOTICE` into `dist/BingoLobby-<version>.jar`.
