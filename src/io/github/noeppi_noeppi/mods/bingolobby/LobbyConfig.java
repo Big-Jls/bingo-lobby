@@ -29,7 +29,8 @@ public final class LobbyConfig {
       Builder var0 = new Builder();
       var0.comment("BingoLobby settings");
       var0.push("lobby");
-      AUTO_CREATE = var0.comment("Automatically create a new bingo game when no game is active.").define("auto_create", true);
+      AUTO_CREATE = var0.comment("Automatically create a new bingo game when no game is active. Disabled by default so creating a world does not start a game automatically.")
+         .define("auto_create", false);
       AUTO_START_SECONDS = var0.comment("Countdown in seconds before a game starts once at least one team has players.")
          .defineInRange("auto_start_seconds", 30, 0, 3600);
       TASKS = var0.comment("Task set used for automatically created games.").define("tasks", "bongo:hard");

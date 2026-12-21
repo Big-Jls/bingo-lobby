@@ -1,5 +1,13 @@
 # Changelog
 
+## 26.3-1.0.0-port.3 — 2026-12-21
+
+### Changed
+
+- `auto_create` now defaults to `false`: creating a world no longer automatically
+  creates a Bingo game. Set `auto_create = true` in `config/bingolobby-local.toml`
+  to restore the previous behaviour.
+
 ## 26.3-1.0.0-port.2 — 2026-12-09
 
 ### Fixed

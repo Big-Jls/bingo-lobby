@@ -28,7 +28,7 @@ Use the official LibX release (CurseForge file ID 9409485). This repository does
 ## Installation
 
 1. Install NeoForge 26.3.0.118+, the official LibX 26.3-9.0.0 and ReBongo.
-2. Put `BingoLobby-26.3-1.0.0-port.2.jar` into the `mods` folder of **both** client and server.
+2. Put `BingoLobby-26.3-1.0.0-port.3.jar` into the `mods` folder of **both** client and server.
 3. After joining a server you respawn in the lobby dimension. On first start `bingolobby-preset.zip` is copied into `config/`.
 
 ## Commands
@@ -45,7 +45,7 @@ Use the official LibX release (CurseForge file ID 9409485). This repository does
 
 `config/bingolobby-local.toml` (named `bingolobby-common.toml` up to 26.2; when upgrading, rename or copy the old file to `bingolobby-local.toml` to keep custom values):
 
-- `auto_create`: automatically create a game when none is active
+- `auto_create`: automatically create a game when none is active, defaults to `false` (creating a world does not start a game automatically; set it to `true` if you want that)
 - `auto_start_seconds`: countdown before the automatic start
 - `tasks`: task set used for automatic creation, defaults to `bongo:hard`
 - `settings`: game settings used for automatic creation, defaults to `bongo:default`
@@ -59,11 +59,11 @@ Once a winner is decided the lobby no longer runs `bingo stop`. The match stays 
 Requires JDK 25, a NeoForge 26.3.0.118 installation, the official LibX jar and a built ReBongo jar:
 
 ```powershell
-.\build.ps1 -Version 26.3-1.0.0-port.2 `
+.\build.ps1 -Version 26.3-1.0.0-port.3 `
   -MinecraftDir "D:\minecraft\.minecraft" `
   -NeoForgeVersion "26.3" `
   -LibXJar "D:\trae\jars\LibX-26.3-9.0.0.jar" `
-  -BongoJar ".\..\rebongo\dist\ReBongo-26.3-1.0.0-port.5.jar"
+  -BongoJar ".\..\rebongo\dist\ReBongo-26.3-1.0.0-port.7.jar"
 ```
 
 The script compiles `src/` and packages `res/` plus `LICENSE` / `NOTICE` into `dist/BingoLobby-<version>.jar`.
