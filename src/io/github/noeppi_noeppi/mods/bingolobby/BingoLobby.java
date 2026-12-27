@@ -18,8 +18,8 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig.Type;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.slf4j.Logger;
@@ -58,7 +58,7 @@ public final class BingoLobby {
    }
 
    @OnlyIn(Dist.CLIENT)
-   private void registerGuiLayers(RegisterGuiLayersEvent var1) {
-      var1.registerAbove(VanillaGuiLayers.CHAT, Identifier.fromNamespaceAndPath("bingolobby", "lobby"), new RenderOverlay());
+   private void registerGuiLayers(RegisterHudLayersEvent var1) {
+      var1.registerAbove(VanillaHudLayers.CHAT, Identifier.fromNamespaceAndPath("bingolobby", "lobby"), new RenderOverlay());
    }
 }

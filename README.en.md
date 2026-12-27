@@ -1,4 +1,4 @@
-# BingoLobby — Unofficial NeoForge 26.3 Port of BingoLobby
+# BingoLobby — Unofficial NeoForge 26.4.1 Port of BingoLobby
 
 > **Upstream projects**
 > - BingoLobby — <https://github.com/noeppi-noeppi/BingoLobby>
@@ -17,18 +17,17 @@ A lobby dimension add-on for [ReBongo](https://github.com/Big-Jls/rebongo): play
 
 | Dependency | Version |
 |---|---|
-| Minecraft | 26.3 |
-| NeoForge | 26.3.0.118 or newer |
+| Minecraft | 26.4.1 |
+| NeoForge | 26.4.1.3-beta or newer |
 | Java | 25 |
-| ReBongo (`modId = bongo`) | 26.3-1.0.0-port.1 or newer |
-| LibX | 26.3-9.0.0 (official release) |
+| ReBongo (`modId = bongo`) | 26.4-1.0.0-port.1 or newer |
 
-Use the official LibX release (CurseForge file ID 9409485). This repository does not bundle or redistribute LibX.
+LibX is no longer required since 26.4.
 
 ## Installation
 
-1. Install NeoForge 26.3.0.118+, the official LibX 26.3-9.0.0 and ReBongo.
-2. Put `BingoLobby-26.3-1.0.0-port.3.jar` into the `mods` folder of **both** client and server.
+1. Install NeoForge 26.4.1.3-beta+ (Minecraft 26.4.1) and ReBongo; LibX is no longer required since 26.4.
+2. Put `BingoLobby-26.4-1.0.0-port.1.jar` into the `mods` folder of **both** client and server.
 3. After joining a server you respawn in the lobby dimension. On first start `bingolobby-preset.zip` is copied into `config/`.
 
 ## Commands
@@ -56,14 +55,13 @@ Once a winner is decided the lobby no longer runs `bingo stop`. The match stays 
 
 ## Building
 
-Requires JDK 25, a NeoForge 26.3.0.118 installation, the official LibX jar and a built ReBongo jar:
+Requires JDK 25, a NeoForge 26.4.1.3-beta installation and a built ReBongo jar (LibX is no longer required since 26.4):
 
 ```powershell
-.\build.ps1 -Version 26.3-1.0.0-port.3 `
+.\build.ps1 -Version 26.4-1.0.0-port.1 `
   -MinecraftDir "D:\minecraft\.minecraft" `
-  -NeoForgeVersion "26.3" `
-  -LibXJar "D:\trae\jars\LibX-26.3-9.0.0.jar" `
-  -BongoJar ".\..\rebongo\dist\ReBongo-26.3-1.0.0-port.7.jar"
+  -NeoForgeVersion "26.4.1" -NeoForgeFullVersion "26.4.1.3-beta" `
+  -BongoJar ".\..\rebongo\dist\ReBongo-26.4-1.0.0-port.1.jar"
 ```
 
 The script compiles `src/` and packages `res/` plus `LICENSE` / `NOTICE` into `dist/BingoLobby-<version>.jar`.
@@ -72,7 +70,7 @@ The script compiles `src/` and packages `res/` plus `LICENSE` / `NOTICE` into `d
 
 - Original work **BingoLobby**: author **noeppi_noeppi**, Apache License 2.0
 - Dependency **ReBongo** (originally **Bongo**, noeppi_noeppi), Apache License 2.0
-- Dependency **LibX**: **ModdingX (MelanX, noeppi_noeppi)**, Apache License 2.0
+- LibX is no longer a dependency since 26.4; older releases (26.2 / 26.3) required **LibX**: **ModdingX (MelanX, noeppi_noeppi)**, Apache License 2.0
 - Dependency **NeoForge**: NeoForged, LGPL-2.1 (not bundled)
 - Minecraft: Mojang, all rights reserved (not bundled)
 

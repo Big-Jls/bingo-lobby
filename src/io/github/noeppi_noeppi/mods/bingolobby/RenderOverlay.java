@@ -13,19 +13,19 @@ import io.github.noeppi_noeppi.mods.bongo.Bingo;
 import io.github.noeppi_noeppi.mods.bongo.Keybinds;
 import io.github.noeppi_noeppi.mods.bongo.data.Team;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
-public class RenderOverlay implements GuiLayer {
+public class RenderOverlay implements HudLayer {
    private static final int WIDTH = 150;
    private static final int PADDING = 5;
 
-   public void render(GuiGraphicsExtractor var1, DeltaTracker var2) {
+   @Override
+   public void render(GuiGraphicsExtractor var1) {
       Minecraft var3 = Minecraft.getInstance();
       if (var3.level != null && var3.player != null) {
          if (ModDimensions.LOBBY_DIMENSION.equals(var3.player.level().dimension())) {

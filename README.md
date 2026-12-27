@@ -1,4 +1,4 @@
-# BingoLobby — Bongo 的非官方 NeoForge 26.3 大厅移植
+# BingoLobby — Bongo 的非官方 NeoForge 26.4.1 大厅移植
 
 > English: [README.en.md](README.en.md)
 
@@ -19,16 +19,17 @@
 
 | 依赖 | 版本 |
 |---|---|
-| Minecraft | 26.3 |
-| NeoForge | 26.3.0.118 或更高 |
+| Minecraft | 26.4.1 |
+| NeoForge | 26.4.1.3-beta 或更高 |
 | Java | 25 |
-| ReBongo（`modId = bongo`） | 26.3-1.0.0-port.1 或更高 |
-| LibX | 26.3-9.0.0（官方版） |
+| ReBongo（`modId = bongo`） | 26.4-1.0.0-port.1 或更高 |
+
+26.4 起不再需要 LibX。
 
 ## 安装
 
-1. 安装 NeoForge 26.3.0.118+、官方 LibX 26.3-9.0.0、ReBongo。
-2. 把 `BingoLobby-26.3-1.0.0-port.3.jar` 放入客户端与服务端的 `mods`。
+1. 安装 NeoForge 26.4.1.3-beta+（Minecraft 26.4.1）与 ReBongo（26.4 起不再需要 LibX）。
+2. 把 `BingoLobby-26.4-1.0.0-port.1.jar` 放入客户端与服务端的 `mods`。
 3. 进入服务器后会在大厅维度重生；首次启动会把 `bingolobby-preset.zip` 复制到 `config/`。
 
 ## 命令
@@ -56,21 +57,20 @@
 
 ## 构建
 
-需要 JDK 25、NeoForge 26.3.0.118 安装、官方 LibX 与已构建的 ReBongo jar：
+需要 JDK 25、NeoForge 26.4.1.3-beta 安装与已构建的 ReBongo jar（26.4 起不再需要 LibX）：
 
 ```powershell
-.\build.ps1 -Version 26.3-1.0.0-port.3 `
+.\build.ps1 -Version 26.4-1.0.0-port.1 `
   -MinecraftDir "D:\minecraft\.minecraft" `
-  -NeoForgeVersion "26.3" `
-  -LibXJar "D:\trae\jars\LibX-26.3-9.0.0.jar" `
-  -BongoJar ".\..\rebongo\dist\ReBongo-26.3-1.0.0-port.7.jar"
+  -NeoForgeVersion "26.4.1" -NeoForgeFullVersion "26.4.1.3-beta" `
+  -BongoJar ".\..\rebongo\dist\ReBongo-26.4-1.0.0-port.1.jar"
 ```
 
 ## 许可与致谢
 
 - 原作品 **BingoLobby**：**noeppi_noeppi**，Apache License 2.0
 - 依赖 **ReBongo**（原 **Bongo**，noeppi_noeppi），Apache License 2.0
-- 依赖 **LibX**：**ModdingX（MelanX、noeppi_noeppi）**，Apache License 2.0
+- 26.4 起不再依赖 LibX；历史版本（26.2 / 26.3）曾依赖 **LibX**：**ModdingX（MelanX、noeppi_noeppi）**，Apache License 2.0
 
 维护：**Big_Jls**；移植协助：**DeepSeek-v4.1-Flash-1017**。
 

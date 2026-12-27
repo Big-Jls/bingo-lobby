@@ -9,8 +9,6 @@
  */
 package io.github.noeppi_noeppi.mods.bingolobby;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -19,10 +17,13 @@ import io.github.noeppi_noeppi.mods.bongo.Bingo;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.DyeColor;
@@ -38,7 +39,7 @@ public final class LobbyCommands {
                                  "bingo"
                               )
                               .then(
-                                 ((LiteralArgumentBuilder)Commands.literal("vip").requires(var0x -> Commands.LEVEL_GAMEMASTERS.check(var0x.permissions())))
+                                 ((LiteralArgumentBuilder)Commands.literal("vip").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)))
                                     .then(
                                        Commands.argument("players", EntityArgument.players())
                                           .executes(
@@ -63,7 +64,7 @@ public final class LobbyCommands {
                                     )
                               ))
                            .then(
-                              ((LiteralArgumentBuilder)Commands.literal("unvip").requires(var0x -> Commands.LEVEL_GAMEMASTERS.check(var0x.permissions())))
+                              ((LiteralArgumentBuilder)Commands.literal("unvip").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)))
                                  .then(
                                     Commands.argument("players", EntityArgument.players())
                                        .executes(
@@ -88,10 +89,15 @@ public final class LobbyCommands {
                                  )
                            ))
                         .then(
-                           ((LiteralArgumentBuilder)Commands.literal("vipteam").requires(var0x -> Commands.LEVEL_GAMEMASTERS.check(var0x.permissions())))
+                           ((LiteralArgumentBuilder)Commands.literal("vipteam").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)))
                               .then(
-                                 Commands.argument("team", StringArgumentType.word())
-                                    .suggests((var0x, var1) -> SharedSuggestionProvider.suggest(teamNames(), var1))
+                                 Commands.argument("team", StringArgument.word())
+                                    .suggests(SuggestionProviders.serverOnly((var0x, var1, var2) -> {
+                                       for (String var3 : teamNames()) {
+                                          var2.suggest(var3);
+                                       }
+                                       return var2.buildFuture();
+                                    }))
                                     .executes(
                                        var0x -> {
                                           DyeColor var1 = team(var0x);
@@ -107,10 +113,15 @@ public final class LobbyCommands {
                               )
                         ))
                      .then(
-                        ((LiteralArgumentBuilder)Commands.literal("unvipteam").requires(var0x -> Commands.LEVEL_GAMEMASTERS.check(var0x.permissions())))
+                        ((LiteralArgumentBuilder)Commands.literal("unvipteam").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)))
                            .then(
-                              Commands.argument("team", StringArgumentType.word())
-                                 .suggests((var0x, var1) -> SharedSuggestionProvider.suggest(teamNames(), var1))
+                              Commands.argument("team", StringArgument.word())
+                                 .suggests(SuggestionProviders.serverOnly((var0x, var1, var2) -> {
+                                    for (String var3 : teamNames()) {
+                                       var2.suggest(var3);
+                                    }
+                                    return var2.buildFuture();
+                                 }))
                                  .executes(
                                     var0x -> {
                                        DyeColor var1 = team(var0x);
@@ -126,12 +137,12 @@ public final class LobbyCommands {
                            )
                      ))
                   .then(
-                     ((LiteralArgumentBuilder)Commands.literal("maxplayers").requires(var0x -> Commands.LEVEL_GAMEMASTERS.check(var0x.permissions())))
+                     ((LiteralArgumentBuilder)Commands.literal("maxplayers").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)))
                         .then(
-                           Commands.argument("maxPlayers", IntegerArgumentType.integer(-1))
+                           Commands.argument("maxPlayers", IntegerArgument.integer(-1))
                               .executes(
                                  var0x -> {
-                                    int var1 = IntegerArgumentType.getInteger(var0x, "maxPlayers");
+                                    int var1 = IntegerArgument.getInteger(var0x, "maxPlayers");
                                     lobby(var0x).setMaxPlayers(var1);
                                     if (var1 < 0) {
                                        ((CommandSourceStack)var0x.getSource())
@@ -152,9 +163,9 @@ public final class LobbyCommands {
                         )
                   ))
                .then(
-                  ((LiteralArgumentBuilder)Commands.literal("countdown").requires(var0x -> Commands.LEVEL_GAMEMASTERS.check(var0x.permissions())))
+                  ((LiteralArgumentBuilder)Commands.literal("countdown").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)))
                      .then(
-                        Commands.argument("countdown", IntegerArgumentType.integer(-1))
+                        Commands.argument("countdown", IntegerArgument.integer(-1))
                            .executes(
                               var0x -> {
                                  ServerPlayer var1 = ((CommandSourceStack)var0x.getSource()).getPlayerOrException();
@@ -162,7 +173,7 @@ public final class LobbyCommands {
                                  if (!var2.active()) {
                                     throw new SimpleCommandExceptionType(Component.translatable("bongo.cmd.start.notcreated")).create();
                                  } else if (!var2.running() && !var2.won()) {
-                                    int var3 = IntegerArgumentType.getInteger(var0x, "countdown");
+                                    int var3 = IntegerArgument.getInteger(var0x, "countdown");
                                     lobby(var0x).setCountdown(var3);
                                     ((CommandSourceStack)var0x.getSource())
                                        .sendSuccess(
@@ -191,7 +202,7 @@ public final class LobbyCommands {
    }
 
    private static DyeColor team(CommandContext<CommandSourceStack> var0) throws CommandSyntaxException {
-      DyeColor var1 = DyeColor.byName(StringArgumentType.getString(var0, "team"), null);
+      DyeColor var1 = DyeColor.byName(StringArgument.getString(var0, "team"), null);
       if (var1 == null) {
          throw UNKNOWN_TEAM.create();
       } else {
