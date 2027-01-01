@@ -1,11 +1,11 @@
 # Changelog
 
-## 26.4-1.0.0-port.1 — 2026-12-27
+## 26.4.1-1.0.0-port.1 — 2026-12-27
 
 ### Port
 
-- Upgraded from Minecraft 26.3 / NeoForge 26.3.0.118 to **Minecraft 26.4.1 / NeoForge 26.4.1.3-beta**, with ReBongo `26.4-1.0.0-port.1`; LibX is no longer required.
-- 26.4 API migration: `HudLayer` / `RegisterHudLayersEvent` / `VanillaHudLayers`; `Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)`; `IntegerArgument` / `StringArgument` replace the vanilla Brigadier argument types (required by the 26.4 command registry); team-name suggestions use `SuggestionProviders.serverOnly` (custom suggestion providers must be serializable for command-tree sync).
+- Upgraded from Minecraft 26.3 / NeoForge 26.3.0.118 to **Minecraft 26.4.1 / NeoForge 26.4.1.3-beta**, with ReBongo `26.4.1-1.0.0-port.1`; LibX is no longer required.
+- 26.4.1 API migration: `HudLayer` / `RegisterHudLayersEvent` / `VanillaHudLayers`; `Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)`; `IntegerArgument` / `StringArgument` replace the vanilla Brigadier argument types (required by the 26.4.1 command registry); team-name suggestions use `SuggestionProviders.serverOnly` (custom suggestion providers must be serializable for command-tree sync).
 - Build script drops `-LibXJar`, defaults to 26.4.1 / 26.4.1.3-beta and FancyModLoader 13.
 - Verified on a dedicated 26.4.1 server: lobby dimension loads, `/bingo maxplayers`, `/bingo vipteam`, `/bingo unvipteam`, `/bingo vip` and `/bingo join` commands parse and run, and `lobby.dat` persists the values.
 
